@@ -34580,8 +34580,8 @@ var REPO_SKILL_DIR = import_node_path.default.join(PACKAGE_ROOT, ".agents", "ski
 var import_node_fs2 = __toESM(require("node:fs"), 1);
 var import_node_path2 = __toESM(require("node:path"), 1);
 var DEFAULT_CLIENT_ID = "1575934186941063168";
-var DEFAULT_ASSET_BASE_URL = "https://raw.githubusercontent.com/IcecreamplayzYT/antigravity-rpc/v1.3.0/assets/sprites";
-var DEFAULT_REPO_URL = "https://icecreamplayzyt.github.io/antigravity-rpc/";
+var DEFAULT_ASSET_BASE_URL = "https://raw.githubusercontent.com/byrealice/antigravity-rpc/v1.3.0/assets/sprites";
+var DEFAULT_REPO_URL = "https://byrealice.github.io/antigravity-rpc/";
 var DEFAULT_CONFIG = {
   clientId: DEFAULT_CLIENT_ID,
   idleTimeoutMinutes: 10,
@@ -35426,7 +35426,7 @@ var CALLBACK_HTML = `<!doctype html>
         <div class="handle" id="handle"></div>
       </div>
     </div>
-    <a id="dashLink" class="btn" href="https://icecreamplayzyt.github.io/antigravity-rpc/#leaderboard" style="display:none">View Leaderboard</a>
+    <a id="dashLink" class="btn" href="https://byrealice.github.io/antigravity-rpc/#leaderboard" style="display:none">View Leaderboard</a>
   </div>
 <script>
 (async () => {
@@ -35910,8 +35910,8 @@ function installSkillFiles(sourceSkillDir = REPO_SKILL_DIR, targets = [ANTIGRAVI
 
 // src/updater.ts
 var import_node_child_process3 = require("node:child_process");
-var CURRENT_VERSION = "1.5.3";
-var GITHUB_REPO = "IcecreamplayzYT/antigravity-rpc";
+var CURRENT_VERSION = "1.5.4";
+var GITHUB_REPO = "byrealice/antigravity-rpc";
 var GITHUB_LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 function normalizeVersion(v) {
   return v.trim().replace(/^v/i, "");
@@ -35985,7 +35985,7 @@ program2.command("setup", { isDefault: true }).description("One-click setup: sav
       clientId: opts.clientId || current.clientId || DEFAULT_CLIENT_ID,
       assetBaseUrl: opts.assetBaseUrl || DEFAULT_ASSET_BASE_URL,
       buttonLabel: "Install antigrav-rpc",
-      buttonUrl: "https://icecreamplayzyt.github.io/antigravity-rpc/",
+      buttonUrl: "https://byrealice.github.io/antigravity-rpc/",
       ...typeof opts.showProject === "boolean" ? { showProject: opts.showProject } : {},
       ...opts.weeklyLimit ? { weeklyTokenLimit: Number(opts.weeklyLimit) || 0 } : {}
     });
@@ -36115,7 +36115,7 @@ program2.command("login").alias("register").description("Spin up a temporary loc
       import_picocolors.default.green(`\u2714 Connected as @${res.profile.username} (${res.profile.displayName}) on the leaderboard!`)
     );
     console.log(
-      import_picocolors.default.cyan("  View live leaderboard: https://icecreamplayzyt.github.io/antigravity-rpc/#leaderboard")
+      import_picocolors.default.cyan("  View live leaderboard: https://byrealice.github.io/antigravity-rpc/#leaderboard")
     );
   } else {
     console.error(import_picocolors.default.red(`\u2716 Discord login failed: ${res.error || "Unknown error"}`));

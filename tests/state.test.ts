@@ -71,7 +71,7 @@ describe('state, scanner & Discord activity formatting', () => {
 
     const withProject = { ...DEFAULT_CONFIG, showProject: true };
     expect(buildDiscordActivity(state, withProject, now, 0, 5400, 30_000_000)?.buttons).toEqual([
-      { label: 'Install antigrav-rpc', url: 'https://icecreamplayzyt.github.io/antigravity-rpc/' },
+      { label: 'Install antigrav-rpc', url: 'https://byrealice.github.io/antigravity-rpc/' },
     ]);
     expect(buildDiscordActivity(state, withProject, now, 1, 5400, 30_000_000)?.details).toBe('Working on my-cool-app');
     expect(buildDiscordActivity(state, withProject, now, 2, 5400, 30_000_000)?.details).toBe('1h 30m total session time');

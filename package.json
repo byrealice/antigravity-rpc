@@ -1,6 +1,6 @@
 {
   "name": "antigrav-rpc",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Discord Rich Presence for Antigravity and Gemini CLI. Inspired by rar-file/claude-rpc.",
   "type": "module",
   "main": "./dist/index.js",
@@ -29,7 +29,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/IcecreamplayzYT/antigravity-rpc.git"
+    "url": "https://github.com/byrealice/antigravity-rpc.git"
   },
   "keywords": [
     "antigravity",
@@ -38,7 +38,7 @@
     "rich-presence",
     "rpc"
   ],
-  "author": "IcecreamplayzYT (inspired by rar-file/claude-rpc)",
+  "author": "byrealice (inspired by rar-file/claude-rpc)",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"

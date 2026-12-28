@@ -36,7 +36,7 @@ program
         clientId: opts.clientId || current.clientId || DEFAULT_CLIENT_ID,
         assetBaseUrl: opts.assetBaseUrl || DEFAULT_ASSET_BASE_URL,
         buttonLabel: 'Install antigrav-rpc',
-        buttonUrl: 'https://icecreamplayzyt.github.io/antigravity-rpc/',
+        buttonUrl: 'https://byrealice.github.io/antigravity-rpc/',
         ...(typeof opts.showProject === 'boolean' ? { showProject: opts.showProject } : {}),
         ...(opts.weeklyLimit ? { weeklyTokenLimit: Number(opts.weeklyLimit) || 0 } : {}),
     });
@@ -196,7 +196,7 @@ program
     const res = await loginToLeaderboard({ openBrowser: opts.open });
     if (res.ok && res.profile) {
         console.log(pc.green(`✔ Connected as @${res.profile.username} (${res.profile.displayName}) on the leaderboard!`));
-        console.log(pc.cyan('  View live leaderboard: https://icecreamplayzyt.github.io/antigravity-rpc/#leaderboard'));
+        console.log(pc.cyan('  View live leaderboard: https://byrealice.github.io/antigravity-rpc/#leaderboard'));
     }
     else {
         console.error(pc.red(`✖ Discord login failed: ${res.error || 'Unknown error'}`));

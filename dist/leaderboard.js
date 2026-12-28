@@ -112,7 +112,7 @@ const CALLBACK_HTML = `<!doctype html>
         <div class="handle" id="handle"></div>
       </div>
     </div>
-    <a id="dashLink" class="btn" href="https://icecreamplayzyt.github.io/antigravity-rpc/#leaderboard" style="display:none">View Leaderboard</a>
+    <a id="dashLink" class="btn" href="https://byrealice.github.io/antigravity-rpc/#leaderboard" style="display:none">View Leaderboard</a>
   </div>
 <script>
 (async () => {

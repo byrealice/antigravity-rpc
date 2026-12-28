@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 
-export const CURRENT_VERSION = '1.5.3';
-export const GITHUB_REPO = 'IcecreamplayzYT/antigravity-rpc';
+export const CURRENT_VERSION = '1.5.4';
+export const GITHUB_REPO = 'byrealice/antigravity-rpc';
 export const GITHUB_LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 
 export interface UpdateCheckResult {

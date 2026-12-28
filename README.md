@@ -22,10 +22,10 @@
 
 <br/><br/>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/IcecreamplayzYT/antigravity-rpc)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/byrealice/antigravity-rpc)
 [![Node 18+](https://img.shields.io/badge/node-%3E%3D18-43853d.svg?logo=node.js&logoColor=white)](https://nodejs.org)
-[![Discord RPC](https://img.shields.io/badge/Discord-RPC-5865F2.svg?logo=discord&logoColor=white)](https://github.com/IcecreamplayzYT/antigravity-rpc/releases/latest)
-[![Release](https://img.shields.io/github/v/release/IcecreamplayzYT/antigravity-rpc?color=4c1&label=release)](https://github.com/IcecreamplayzYT/antigravity-rpc/releases/latest)
+[![Discord RPC](https://img.shields.io/badge/Discord-RPC-5865F2.svg?logo=discord&logoColor=white)](https://github.com/byrealice/antigravity-rpc/releases/latest)
+[![Release](https://img.shields.io/github/v/release/byrealice/antigravity-rpc?color=4c1&label=release)](https://github.com/byrealice/antigravity-rpc/releases/latest)
 
 </div>
 
@@ -36,12 +36,12 @@
 **One command with `npx` (macOS / Linux / Windows with Node 18+):**
 
 ```sh
-npm install -g https://github.com/IcecreamplayzYT/antigravity-rpc/releases/download/v1.3.2/antigrav-rpc-1.3.2.tgz && antigrav-rpc setup
+npm install -g https://github.com/byrealice/antigravity-rpc/releases/download/v1.3.2/antigrav-rpc-1.3.2.tgz && antigrav-rpc setup
 ```
 
 **Windows background app (easiest on Windows):**
 
-Grab **[`AntigravityRPC.exe`](https://github.com/IcecreamplayzYT/antigravity-rpc/releases/latest)** from Releases and open it once. It runs quietly in the background whenever Antigravity is open and stops when you close it.
+Grab **[`AntigravityRPC.exe`](https://github.com/byrealice/antigravity-rpc/releases/latest)** from Releases and open it once. It runs quietly in the background whenever Antigravity is open and stops when you close it.
 
 ```powershell
 AntigravityRPC.exe --uninstall   # remove startup & stop anytime
@@ -51,12 +51,12 @@ AntigravityRPC.exe --uninstall   # remove startup & stop anytime
 
 ```powershell
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/IcecreamplayzYT/antigravity-rpc/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/byrealice/antigravity-rpc/main/install.ps1 | iex
 ```
 
 ```sh
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/IcecreamplayzYT/antigravity-rpc/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/byrealice/antigravity-rpc/main/install.sh | bash
 ```
 
 ## credits

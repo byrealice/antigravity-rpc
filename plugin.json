@@ -5,10 +5,10 @@
   "logo": "assets/logo.svg",
   "version": "1.3.1",
   "author": {
-    "name": "IcecreamplayzYT",
-    "url": "https://github.com/IcecreamplayzYT"
+    "name": "byrealice",
+    "url": "https://github.com/byrealice"
   },
-  "repository": "https://github.com/IcecreamplayzYT/antigravity-rpc",
+  "repository": "https://github.com/byrealice/antigravity-rpc",
   "suggestedPrompts": [
     "Check my Discord Rich Presence status",
     "Update my Discord status to Swarm Mode",

@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CONFIG_FILE, STATE_FILE, STATS_FILE } from './paths.js';
 export const DEFAULT_CLIENT_ID = '1575934186941063168';
-export const DEFAULT_ASSET_BASE_URL = 'https://raw.githubusercontent.com/IcecreamplayzYT/antigravity-rpc/v1.3.0/assets/sprites';
-export const DEFAULT_REPO_URL = 'https://icecreamplayzyt.github.io/antigravity-rpc/';
+export const DEFAULT_ASSET_BASE_URL = 'https://raw.githubusercontent.com/byrealice/antigravity-rpc/v1.3.0/assets/sprites';
+export const DEFAULT_REPO_URL = 'https://byrealice.github.io/antigravity-rpc/';
 export const DEFAULT_CONFIG = {
     clientId: DEFAULT_CLIENT_ID,
     idleTimeoutMinutes: 10,
