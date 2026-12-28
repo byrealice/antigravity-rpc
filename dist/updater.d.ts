@@ -1,4 +1,4 @@
-export declare const CURRENT_VERSION = "1.5.4";
+export declare const CURRENT_VERSION = "1.5.5";
 export declare const GITHUB_REPO = "byrealice/antigravity-rpc";
 export declare const GITHUB_LATEST_RELEASE_API = "https://api.github.com/repos/byrealice/antigravity-rpc/releases/latest";
 export interface UpdateCheckResult {

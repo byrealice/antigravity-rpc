@@ -7,7 +7,15 @@ import { cleanModelName, normalizeEffort, readJsonSafe, writeJsonAtomic } from '
 
 const SCANNER_CACHE_FILE = path.join(CONFIG_DIR, 'scanner-cache.json');
 const MAX_ACTIVE_GAP_MS = 15 * 60_000; // Cap idle gaps > 15m between steps
-const ONE_WEEK_MS = 7 * 24 * 3600_000;
+
+/** Returns Monday 00:00:00.000 local time for the current calendar week. */
+export function getCurrentWeekStartMs(now = Date.now()): number {
+  const d = new Date(now);
+  const daysSinceMonday = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - daysSinceMonday);
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+}
 
 interface FileScanSummary {
   mtimeMs: number;
@@ -193,7 +201,7 @@ function discoverTranscriptFiles(): string[] {
 
 export function scanAntigravityHistory(now = Date.now()): ScannedMetrics {
   const cache: ScannerCache = readJsonSafe<ScannerCache>(SCANNER_CACHE_FILE) ?? { files: {} };
-  const weekCutoffMs = now - ONE_WEEK_MS;
+  const weekCutoffMs = getCurrentWeekStartMs(now);
   const files = discoverTranscriptFiles();
   let dirty = false;
 
@@ -207,12 +215,12 @@ export function scanAntigravityHistory(now = Date.now()): ScannedMetrics {
     try {
       const stat = fs.statSync(filePath);
       const cached = cache.files[filePath];
-      // Re-scan if file changed or if cached weekly window drifted by > 6 hours
+      // Re-scan if file changed or if a new calendar week (Monday 00:00) started
       const needsRescan =
         !cached ||
         cached.mtimeMs !== stat.mtimeMs ||
         cached.size !== stat.size ||
-        Math.abs((cached.weeklyWindowStart ?? 0) - weekCutoffMs) > 6 * 3600_000;
+        cached.weeklyWindowStart !== weekCutoffMs;
 
       let summary: FileScanSummary;
       if (needsRescan) {

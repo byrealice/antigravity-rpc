@@ -1,4 +1,6 @@
 import { ActivityState, EffortLevel } from './types.js';
+/** Returns Monday 00:00:00.000 local time for the current calendar week. */
+export declare function getCurrentWeekStartMs(now?: number): number;
 export interface ScannedMetrics {
     totalActiveSeconds: number;
     weeklyTokens: number;

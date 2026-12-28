@@ -5,7 +5,14 @@ import { CONFIG_DIR } from './paths.js';
 import { cleanModelName, normalizeEffort, readJsonSafe, writeJsonAtomic } from './state.js';
 const SCANNER_CACHE_FILE = path.join(CONFIG_DIR, 'scanner-cache.json');
 const MAX_ACTIVE_GAP_MS = 15 * 60_000; // Cap idle gaps > 15m between steps
-const ONE_WEEK_MS = 7 * 24 * 3600_000;
+/** Returns Monday 00:00:00.000 local time for the current calendar week. */
+export function getCurrentWeekStartMs(now = Date.now()) {
+    const d = new Date(now);
+    const daysSinceMonday = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - daysSinceMonday);
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+}
 /**
  * Converts slug model IDs like "gemini-4-carbon-medium" or "gemini-2.5-pro-high"
  * or UI strings like "Gemini 4 Carbon (Medium)" into { model, effort }.
@@ -158,7 +165,7 @@ function discoverTranscriptFiles() {
 }
 export function scanAntigravityHistory(now = Date.now()) {
     const cache = readJsonSafe(SCANNER_CACHE_FILE) ?? { files: {} };
-    const weekCutoffMs = now - ONE_WEEK_MS;
+    const weekCutoffMs = getCurrentWeekStartMs(now);
     const files = discoverTranscriptFiles();
     let dirty = false;
     let totalActiveSeconds = 0;
@@ -170,11 +177,11 @@ export function scanAntigravityHistory(now = Date.now()) {
         try {
             const stat = fs.statSync(filePath);
             const cached = cache.files[filePath];
-            // Re-scan if file changed or if cached weekly window drifted by > 6 hours
+            // Re-scan if file changed or if a new calendar week (Monday 00:00) started
             const needsRescan = !cached ||
                 cached.mtimeMs !== stat.mtimeMs ||
                 cached.size !== stat.size ||
-                Math.abs((cached.weeklyWindowStart ?? 0) - weekCutoffMs) > 6 * 3600_000;
+                cached.weeklyWindowStart !== weekCutoffMs;
             let summary;
             if (needsRescan) {
                 const scanned = scanSingleTranscript(filePath, weekCutoffMs);

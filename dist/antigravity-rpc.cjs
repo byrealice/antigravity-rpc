@@ -34817,7 +34817,13 @@ var import_node_path3 = __toESM(require("node:path"), 1);
 var import_node_os2 = __toESM(require("node:os"), 1);
 var SCANNER_CACHE_FILE = import_node_path3.default.join(CONFIG_DIR, "scanner-cache.json");
 var MAX_ACTIVE_GAP_MS = 15 * 6e4;
-var ONE_WEEK_MS = 7 * 24 * 36e5;
+function getCurrentWeekStartMs(now = Date.now()) {
+  const d = new Date(now);
+  const daysSinceMonday = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - daysSinceMonday);
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+}
 function parseModelIdentifier(raw) {
   if (!raw) return {};
   const trimmed = raw.trim();
@@ -34939,7 +34945,7 @@ function discoverTranscriptFiles() {
 }
 function scanAntigravityHistory(now = Date.now()) {
   const cache = readJsonSafe(SCANNER_CACHE_FILE) ?? { files: {} };
-  const weekCutoffMs = now - ONE_WEEK_MS;
+  const weekCutoffMs = getCurrentWeekStartMs(now);
   const files = discoverTranscriptFiles();
   let dirty = false;
   let totalActiveSeconds = 0;
@@ -34951,7 +34957,7 @@ function scanAntigravityHistory(now = Date.now()) {
     try {
       const stat = import_node_fs3.default.statSync(filePath);
       const cached = cache.files[filePath];
-      const needsRescan = !cached || cached.mtimeMs !== stat.mtimeMs || cached.size !== stat.size || Math.abs((cached.weeklyWindowStart ?? 0) - weekCutoffMs) > 6 * 36e5;
+      const needsRescan = !cached || cached.mtimeMs !== stat.mtimeMs || cached.size !== stat.size || cached.weeklyWindowStart !== weekCutoffMs;
       let summary;
       if (needsRescan) {
         const scanned = scanSingleTranscript(filePath, weekCutoffMs);
@@ -35910,7 +35916,7 @@ function installSkillFiles(sourceSkillDir = REPO_SKILL_DIR, targets = [ANTIGRAVI
 
 // src/updater.ts
 var import_node_child_process3 = require("node:child_process");
-var CURRENT_VERSION = "1.5.4";
+var CURRENT_VERSION = "1.5.5";
 var GITHUB_REPO = "byrealice/antigravity-rpc";
 var GITHUB_LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 function normalizeVersion(v) {

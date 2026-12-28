@@ -1,17 +1,19 @@
 {
   "name": "antigrav-rpc",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "description": "Discord Rich Presence for Antigravity and Gemini CLI. Inspired by rar-file/claude-rpc.",
   "type": "module",
   "main": "./dist/index.js",
   "bin": {
-    "antigrav-rpc": "./dist/cli.js",
-    "antigravity-rpc": "./dist/cli.js",
-    "gemini-rpc": "./dist/cli.js"
+    "antigrav-rpc": "dist/cli.js",
+    "antigravity-rpc": "dist/cli.js",
+    "gemini-rpc": "dist/cli.js"
   },
   "files": [
     "dist",
+    "!dist/antigravity-rpc.cjs",
     "assets",
+    "!assets/sprites",
     ".agents",
     ".gemini",
     "plugin.json",
@@ -21,6 +23,7 @@
   ],
   "scripts": {
     "build": "tsc",
+    "prepublishOnly": "npm run build && npm test",
     "generate:icon": "tsx scripts/generate-icon.ts",
     "build:exe": "tsx scripts/generate-icon.ts && tsx scripts/build-exe.ts",
     "dev": "tsx src/cli.ts",
@@ -29,7 +32,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/byrealice/antigravity-rpc.git"
+    "url": "git+https://github.com/byrealice/antigravity-rpc.git"
+  },
+  "homepage": "https://github.com/byrealice/antigravity-rpc#readme",
+  "bugs": {
+    "url": "https://github.com/byrealice/antigravity-rpc/issues"
   },
   "keywords": [
     "antigravity",
